@@ -1,1 +1,235 @@
-hello
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#126248"><title>鲜选 · 采购报价器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:#18382d;font:15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0;touch-action:manipulation}button:hover{filter:brightness(.94)}button:active{transform:scale(.97)}[hidden]{display:none!important}svg{vertical-align:middle}header,.row,.bar,.step,.price,.foot{display:flex;align-items:center;gap:10px}header,.bar,.price,.foot{justify-content:space-between}header{height:78px}main{width:min(1240px,94%);margin:auto}h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:1px}h2{font-size:18px}small,.muted{color:#718179;font-size:13px}strong,.price b{color:#106448}#logo,.primary,#mobile{background:#106448;color:white;border-radius:12px}#logo{display:grid;place-items:center;width:42px;height:42px}.primary{padding:13px 26px;font-weight:600;display:inline-flex;align-items:center;gap:9px}.outline,select{padding:9px 14px;background:white;border:1px solid #d7e1da;border-radius:10px;color:#195c47;font-size:14px}
+#landing{text-align:center;background:#fff;border:1px solid #e2e9e0;border-radius:26px;margin:6vh auto 24px;max-width:840px;padding:54px 20px 38px;box-shadow:0 14px 50px #16472c06}#landing h2{font-size:30px;letter-spacing:1px;margin:16px 0 8px}#landing p{color:#62766d;margin-bottom:24px}#landing small{display:block;margin-top:12px}#landing .row{justify-content:center;gap:18px;margin:34px auto 0;padding-top:22px;max-width:490px;border-top:1px solid #edf0ed;color:#73837a;font-size:14px}#art{width:min(280px,80%)}.drag{outline:3px dashed #18835f}
+#shop{display:grid;grid-template-columns:minmax(0,1fr) 366px;gap:22px;padding-bottom:30px}#tools{position:sticky;top:0;background:#f5f7f3;padding:10px 0 16px;z-index:1}.search{background:white;border-radius:12px;border:1px solid #d7e1da;flex:1;min-width:0;padding:0 14px;color:#6f877e}.search input{height:46px;width:100%;border:0;outline:none;background:transparent;color:#173428;font-size:16px}.search:focus-within{border-color:#268769}select{height:48px;max-width:40%}#info{margin-top:18px}#source{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:54%}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px}article,aside{background:white;border-radius:16px;border:1px solid #e0e8e0}article{display:flex;flex-direction:column;padding:17px;gap:8px;min-width:0}article.chosen{border-color:#78b299;background:#fbfffb}article .row{align-items:flex-start;flex:1}article b,.item b{overflow-wrap:anywhere}.tag{font-size:12px;display:inline-block;background:#eef3eb;color:#547162;padding:3px 7px;border-radius:6px;white-space:nowrap}article small,.item small{display:block;overflow-wrap:anywhere;margin-top:4px}.price{margin-top:6px;flex-wrap:wrap;gap:6px}.price b{font-size:19px}.plus,.step button{font-size:22px;line-height:1;width:36px;height:36px;border-radius:11px;background:#e4f3ea;color:#106448}.plus{background:#12664c;color:white}.step{gap:2px}.step input{width:64px;min-width:0;text-align:center;padding:6px 0;font-size:16px;border:1px solid transparent;border-radius:6px;background:transparent}.step input:focus{outline:1px solid #479678;background:white}aside{position:sticky;top:12px;display:flex;flex-direction:column;height:calc(100dvh - 110px);margin-top:10px;overflow:hidden}aside>.bar,.foot{padding:19px;border-bottom:1px solid #e7eee8}.foot{border:0;border-top:1px solid #e0ebe5;background:#f0f8f2;flex-wrap:wrap}.foot strong{font-size:25px}#cart{overflow:auto;padding:0 18px;flex:1;overscroll-behavior:contain}.item{padding:16px 0;border-bottom:1px solid #edf1eb}.item .bar{align-items:flex-start}.item .price{margin-top:12px}.item strong{font-size:17px}.remove,#back{padding:4px;color:#819087}.blank{text-align:center;margin:auto;color:#799087;padding:48px 0;grid-column:1/-1}.blank p{margin-top:14px}#mobile,#back{display:none}#msg{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#19392f;color:#fff;padding:12px 20px;border-radius:12px;z-index:10;width:max-content;max-width:92%}#shade{display:none}dialog{border:0;border-radius:20px;width:min(390px,92%);padding:26px;color:inherit}dialog::backdrop{background:#102a2277}dialog p{margin:16px 0}dialog select{max-width:100%;width:100%;margin-bottom:18px}
+@media(max-width:900px){#shop{display:block;padding-bottom:115px}aside{display:none}#mobile{display:flex;align-items:center;justify-content:space-between;position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:3%;width:94%;padding:16px;z-index:2;box-shadow:0 6px 24px #12392930}#mobile b{font-size:19px}.open{overflow:hidden}.open aside{display:flex;position:fixed;inset:auto 0 0;height:86dvh;z-index:5;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}.open #shade{display:block;position:fixed;inset:0;background:#102a2266;z-index:4}#back{display:block}header{height:68px}#landing{margin-top:4vh}}
+@media(max-width:560px){main{width:92%}h1{font-size:18px}#logo{width:36px;height:36px}header small{font-size:11px}#landing{padding:38px 12px 26px;margin-top:3vh}#landing h2{font-size:23px}#landing p{font-size:14px}#landing .row{font-size:12px;gap:9px}.outline,select{padding:8px;font-size:13px}#info{margin-top:12px}#info h2{font-size:16px}#source{font-size:12px}#list{gap:8px}article{padding:13px 14px;gap:2px}article .row{gap:8px}.price{margin-top:7px}#tools{padding:6px 0 12px}.search{padding:0 9px;gap:5px}.search input{font-size:16px}.step button,.plus{width:38px;height:38px}}
+#catalog{display:grid;grid-template-columns:clamp(84px,24%,166px) minmax(0,1fr);background:white;border-radius:15px;overflow:hidden;border:1px solid #dfe8df;height:calc(100dvh - 218px);min-height:180px}
+#categories,#list{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#categories{background:#eaf0e9}
+#categories button{display:block;width:100%;padding:15px 4px;font-size:14px;color:#4a6559;overflow-wrap:anywhere}
+#categories button[aria-pressed=true]{background:white;color:#106448;box-shadow:inset 4px 0 #106448;font-weight:bold}
+#list{display:block}
+article{border:0;border-bottom:1px solid #edf1eb;border-radius:0;padding:11px 16px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+article .product{flex:1 1 96px;min-width:0}article b{font-weight:500}article .unit-price{font-size:12px;line-height:1.45;font-weight:400;color:#707070;margin-top:3px}
+article.chosen{background:#f2faf5;border-color:#dceae2}
+.ctrl{margin-left:auto}
+.item .ctrl{margin-left:0}
+@media(max-width:900px){#catalog{height:calc(100dvh - 278px - env(safe-area-inset-bottom))}#shop{padding-bottom:0}}
+@media(max-width:560px){#catalog{height:calc(100dvh - 258px - env(safe-area-inset-bottom))}article{padding:9px 10px}#categories button{font-size:13px}.search input{min-width:0}}
+</style>
+<main><header><div class="row"><div id="logo"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h24l-3 14H7zM11 18v4m5-4v4m5-4v4"/><path fill="#cef199" stroke="none" d="M16 12Q13 2 26 2Q27 12 16 12M14 12Q5 13 5 5Q14 4 14 12"/></svg></div><h1>鲜选 · 采购报价</h1></div><small id="local">仅在本机处理</small><button class="outline" id="change" hidden>更换 Excel</button></header>
+<input type="file" id="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+<section id="landing">
+<svg id="art" aria-hidden="true" viewBox="0 0 320 204">
+<ellipse cx="162" cy="110" rx="130" ry="88" fill="#eff7e9"/><ellipse cx="161" cy="184" rx="122" ry="10" fill="#d9e9d7"/>
+<g transform="rotate(-26 110 108)"><rect x="83" y="14" width="43" height="148" rx="22" fill="#e9a34c"/><path stroke="#ffdda0" stroke-width="9" stroke-linecap="round" d="M86 54l22-8M86 79l22-8M86 104l22-8"/></g>
+<path fill="#479764" d="M164 116Q126 65 135 17Q173 24 168 85Q161 17 207 9Q213 58 178 88Q206 26 245 45Q234 98 164 116"/>
+<path stroke="#abdb84" stroke-width="4" fill="none" d="M167 98l-22-63M170 92l28-64M175 101l53-48"/>
+<g transform="rotate(18 220 100)"><rect x="214" y="41" width="26" height="48" rx="7" fill="#ba6328"/><rect x="211" y="38" width="32" height="14" rx="4" fill="#174e3e"/><rect x="201" y="72" width="52" height="90" rx="19" fill="#e18a31"/><path fill="#ffe6a3" d="M201 92h52v37h-52z"/></g>
+<circle cx="134" cy="91" r="31" fill="#ef6347"/><path fill="#22744a" d="M133 72l-21-8 16-1 5-13 3 13 15 1-13 6 1 10z"/>
+<path fill="#18674c" d="M60 98h204l-20 78q-2 9-15 9H94q-12 0-14-9z"/><rect x="51" y="92" width="221" height="17" rx="7" fill="#359366"/>
+<path stroke="#84c991" stroke-width="10" stroke-linecap="round" d="M100 128l5 34m26-34 3 34m28-34v34m30-34-3 34m34-34-6 34"/>
+<path d="M114 101l40-52q8-9 16 0l40 52" stroke="#ffce69" fill="none" stroke-width="11" stroke-linecap="round"/>
+<circle cx="69" cy="164" r="23" fill="#ffb334"/><path d="M69 145q-25-1-24-16 18-2 24 16" fill="#468d47"/>
+<path fill="#f4b64d" d="M37 63l4 10 10 4-10 4-4 10-4-10-10-4 10-4zm239-39 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg>
+<h2>导入商品，开始报价</h2><p>搜索商品、填写数量，购物车自动合计</p>
+<button class="primary" id="pick"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg>选择 Excel 文件</button>
+<small>支持 .xlsx 文件，也可拖放到这里</small><div class="row"><span>序号</span><span>商品名称</span><span>计量单位</span><span>月份报价</span><span>类别</span></div></section>
+<section id="shop" hidden><div><div id="tools"><div class="row"><label class="row search"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="搜索全部商品" aria-label="搜索商品"></label></div><div class="bar" id="info"><h2>商品 <small id="count"></small></h2><span id="source" class="muted"></span></div></div><div id="catalog"><nav id="categories" aria-label="商品类别"></nav><div id="list"></div></div></div>
+<button id="mobile"></button><div id="shade"></div>
+<aside><div class="bar"><div class="row"><button id="back" aria-label="关闭购物车">收起</button><h2>购物车 <small id="kinds"></small></h2></div><button class="muted" id="clear">清空</button></div>
+<div id="cart"></div><div class="foot"><b>合计</b><strong id="total" aria-live="polite"></strong></div></aside></section>
+</main><div id="msg" role="status" hidden></div><dialog id="modal"><form method="dialog"><h2 id="title"></h2><p id="desc"></p><select id="columns" aria-label="报价列"></select><div class="bar"><button value="cancel" class="outline">取消</button><button class="primary" value="ok" id="ok">确定</button></div></form></dialog>
+<script>
+
+async function parseExcel(file){
+ const bad=()=>{throw Error('无法读取文件，请使用未加密的 .xlsx 工作簿。')}
+ if(file.size>20000000)throw Error('请使用小于 20 MB 的文件')
+ const b=new Uint8Array(await file.arrayBuffer()), v=new DataView(b.buffer), u=i=>v.getUint16(i,true), l=i=>v.getUint32(i,true), dec=new TextDecoder(), parts=new Map()
+ let pos=b.length-22
+ while(pos>=0&&l(pos)!==0x06054b50)pos--
+ if(pos<0)bad()
+ let j=l(pos+16),size=0
+ for(let i=0;i<u(pos+10);i++){
+  if(l(j)!==0x02014b50)bad()
+  let name=dec.decode(b.slice(j+46,j+46+u(j+28))),p=l(j+42),start=p+30+u(p+26)+u(p+28)
+  parts.set(name,[start,l(j+20),u(j+10)])
+  j+=46+u(j+28)+u(j+30)+u(j+32)
+ }
+ const all=(el,tag)=>Array.from(el.getElementsByTagNameNS('*',tag))
+ async function xml(path){
+  if(!parts.has(path))bad()
+  let [start,len,method]=parts.get(path),stream=new Blob([b.subarray(start,start+len)]).stream()
+  if(method===8){
+   try{stream=stream.pipeThrough(new DecompressionStream('deflate-raw'))}catch{throw Error('请用新版 Chrome、Edge 或 Safari 打开文件。')}
+  }else if(method!==0)bad()
+  let reader=stream.getReader(),chunks=[]
+  while(true){let {done,value}=await reader.read();if(done)break
+   if((size+=value.length)>36000000){reader.cancel();throw Error('工作表太大，请精简后导入')}
+   chunks.push(value)
+  }
+  let doc=new DOMParser().parseFromString(await new Blob(chunks).text(),'application/xml')
+  if(doc.querySelector('parsererror'))bad()
+  return doc
+ }
+ const strings=parts.has('xl/sharedStrings.xml')?all(await xml('xl/sharedStrings.xml'),'si').map(t=>t.textContent):[]
+ const book=await xml('xl/workbook.xml'),rels=all(await xml('xl/_rels/workbook.xml.rels'),'Relationship')
+ for(let sheet of all(book,'sheet')){
+  let target=rels.find(x=>x.getAttribute('Id')===sheet.getAttribute('r:id'))?.getAttribute('Target')
+  if(!target)continue
+  let path=target.startsWith('/')?target.slice(1):'xl/'+target
+  if(!parts.has(path))continue
+  let rows=all(await xml(path),'row').map(r=>{
+   let a=[]
+   for(let c of all(r,'c')){
+    let k=0
+    for(let x of c.getAttribute('r')?.match(/^[A-Z]+/)?.[0]||'')k=k*26+x.charCodeAt(0)-64
+    let t=c.getAttribute('t'),raw=all(c,'v')[0]?.textContent??''
+    a[k?k-1:a.length]=String(t==='s'?strings[raw]??'':t==='inlineStr'?c.textContent:raw).trim()
+   }return a
+  })
+  let h=rows.findIndex(r=>r.includes('商品名称')&&r.includes('计量单位'))
+  if(h<0)continue
+  let heads=rows[h],fields=['序号','商品名称','计量单位','规格等级','类别'].map(x=>heads.indexOf(x)),prices=[]
+  heads.forEach((x,i)=>{if(/报价|单价/.test(x))prices.push(i)})
+  if(!prices.length)continue
+  return {heads,prices,data:rows.slice(h+1).filter(r=>r[fields[1]]).map(r=>[...fields.map(i=>r[i]||''),...prices.map(i=>r[i]||'')])}
+ }
+ throw Error('未找到商品表，请检查表头是否包含商品名称、计量单位和报价。')
+}
+
+const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let goods=[],bag=new Map(),timer,busy=false
+function toast(text){clearTimeout(timer);$('msg').textContent=text;$('msg').hidden=false;timer=setTimeout(()=>$('msg').hidden=true,3600)}
+function ask(title,desc,labels=[]){
+ $('title').textContent=title;$('desc').textContent=desc;$('columns').hidden=!labels.length
+ $('columns').innerHTML=labels.map(x=>'<option>'+esc(x)+'</option>').join('')
+ let d=$('modal');d.returnValue='';d.showModal()
+ return new Promise(resolve=>d.onclose=()=>resolve(d.returnValue==='ok'))
+}
+$('pick').onclick=$('change').onclick=()=>$('file').click()
+$('file').onchange=e=>{let f=e.target.files[0];e.target.value='';loadFile(f)}
+document.ondragover=e=>{e.preventDefault();$('landing').classList.add('drag')}
+document.ondragleave=()=>$('landing').classList.remove('drag')
+document.ondrop=e=>{e.preventDefault();document.ondragleave();loadFile(e.dataTransfer.files[0])}
+async function loadFile(f,initial){
+ if(!f||busy)return
+ busy=true
+ try{
+  if(!/\.xlsx$/i.test(f.name))throw Error('请选择 .xlsx 格式的 Excel 文件')
+  let {heads,prices,data}=initial||await parseExcel(f)
+  if(!data.length)throw Error('未找到商品数据')
+  if(prices.length>1&&!await ask('选择报价列','本次按以下列的价格计算',prices.map(i=>heads[i])))return
+  let col=prices.length>1?$('columns').selectedIndex:0
+  let items=data.map(([id,name,unit,spec,category,...p],i)=>{
+   let raw=p[col].replace(/[￥¥,，\s]/g,''),price=Number(raw)
+   if(!Number.isFinite(price)||price<0||price>99999999)throw Error(name+' 的单价无效，请检查后重新导入')
+   return {i,missing:!raw,category:category||'未分类',id:id||i+1,name,unit:unit||'件',spec:spec==='-'?'':spec,cents:Math.round((price+Number.EPSILON)*100),key:[id||i+1,name,spec,unit,category].join(' ').toLowerCase()}
+  })
+  if(bag.size&&!await ask('更换商品表？','更换后会清空当前购物车，取消可保留原报价。'))return
+  goods=items;bag.clear();closeCart();$('query').value=''
+  active=''
+  categories=['',...new Set(items.map(t=>t.category))]
+  $('categories').innerHTML=categories.map((c,i)=>'<button data-cat="'+i+'">'+esc(c||'全部')+'</button>').join('')
+  $('categories').scrollTop=0
+  $('source').textContent=f.name+' · '+heads[prices[col]];$('source').title=$('source').textContent
+  $('landing').hidden=$('local').hidden=true;$('shop').hidden=$('change').hidden=false
+  render();summary();window.scrollTo(0,0)
+  let free=items.filter(t=>!t.cents).length
+  if(!initial)toast('已导入 '+items.length+' 种商品'+(free?'，其中 '+free+' 种按 0 元计价':''))
+ }catch(e){toast(e instanceof TypeError||e instanceof RangeError?'无法读取，请检查 Excel 文件和表头':e.message)}finally{busy=false}
+}
+const money=n=>'¥'+(Number(n)/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})
+const amount=i=>(BigInt(goods[i].cents)*BigInt(bag.get(i)||0)+5000n)/10000n
+function controls(i){
+ let q=bag.get(i)
+ return q?'<div class="step"><button aria-label="减少" data-op="-">−</button><input inputmode="decimal" aria-label="数量" value="'+q/10000+'"><button aria-label="增加" data-op="+">+</button></div>':'<button class="plus" data-op="+" aria-label="加入购物车">+</button>'
+}
+let active='',categories=[]
+function card(t){
+ return '<article data-i="'+t.i+'" class="'+(bag.has(t.i)?'chosen':'')+'"><div class="product"><b>'+esc(t.name)+'</b><small class="unit-price">'+money(t.cents)+' / '+esc(t.unit)+(t.missing?'（未报价）':'')+'</small></div><div class="ctrl">'+controls(t.i)+'</div></article>'
+}
+function render(){
+ const words=$('query').value.toLowerCase().trim().split(/\s+/)
+ const result=goods.filter(t=>(!active||t.category===active)&&words.every(w=>t.key.includes(w)))
+ for(const button of $('categories').children)button.setAttribute('aria-pressed',categories[button.dataset.cat]===active)
+ $('count').textContent=result.length+' 种'
+ $('list').innerHTML=result.map(card).join('')||'<div class="blank">没有匹配的商品<p><button class="outline" id="reset">清除筛选</button></p></div>'
+ $('list').scrollTop=0
+}
+$('categories').onclick=e=>{
+ if(!e.target.matches('button'))return
+ active=categories[e.target.dataset.cat]
+ render()
+}
+function searchAll(){
+ active=''
+ $('categories').scrollTop=0
+ render()
+}
+$('query').oninput=searchAll
+$('query').oncompositionend=searchAll
+$('query').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)e.target.blur()}
+function dismiss(e){
+ const field=document.activeElement
+ if(field?.matches('#query,.step input')&&field!==e.target&&!e.target.closest('.search'))field.blur()
+}
+document.addEventListener('pointerdown',dismiss,true)
+document.addEventListener('click',dismiss,true)
+function summary(){
+ let sum=0n,html=''
+ for(let [i,q] of bag){
+  let t=goods[i],sub=amount(i);sum+=sub
+  html+='<div class="item" data-i="'+i+'"><div class="bar"><div><b>'+esc(t.name)+'</b><small>#'+esc(t.id)+' · '+(t.spec?esc(t.spec)+' · ':'')+(t.missing?'<strong>未报价，按 0 元计</strong>':money(t.cents))+' / '+esc(t.unit)+'</small></div><button class="remove" aria-label="移除" data-op="x">✕</button></div><div class="price"><div class="ctrl">'+controls(i)+'</div><strong>'+money(sub)+'</strong></div></div>'
+ }
+ $('cart').innerHTML=html||'<div class="blank"><svg width="60" height="60" viewBox="0 0 48 48" fill="none" stroke="#9bb5a6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7h6l6 24h22l5-17H12m9 8h13"/><circle cx="20" cy="39" r="2"/><circle cx="35" cy="39" r="2"/></svg><p>购物车还是空的</p><small>点击商品旁的 ＋ 添加</small></div>'
+ $('clear').hidden=!bag.size;$('kinds').textContent=bag.size+' 种';$('total').textContent=money(sum)
+ $('mobile').innerHTML='<span>购物车 · '+bag.size+' 种　⌃</span><b>'+money(sum)+'</b>'
+}
+function setQty(i,q){
+ if(q>9999999999){toast('数量最大为 999999.9999');return false}
+ if(q>0)bag.set(i,q);else bag.delete(i)
+ let a=$('list').querySelector('[data-i="'+i+'"]')
+ if(a){a.classList.toggle('chosen',bag.has(i));a.querySelector('.ctrl').innerHTML=controls(i)}
+ summary();return true
+}
+document.addEventListener('click',e=>{
+ let op=e.target.dataset.op
+ if(e.target.id==='reset'){$('query').value='';searchAll()}
+ if(!op)return
+ let i=Number(e.target.closest('[data-i]').dataset.i)
+ setQty(i,op==='x'?0:(bag.get(i)||0)+(op==='+'?10000:-10000))
+})
+document.addEventListener('focusin',e=>{if(e.target.matches('.step input'))e.target.select()})
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.step input'))e.target.blur()
+ if(e.key==='Escape'&&!$('modal').open)closeCart()})
+document.addEventListener('input',e=>{
+ let x=e.target;if(!x.matches('.step input'))return
+ let i=+x.closest('[data-i]').dataset.i,s=x.value.trim().replace(/[，。]/g,'.')
+ if(!/^(?:\d{1,6}(?:\.\d{0,4})?|\.\d{1,4})$/.test(s)){x.setCustomValidity('请输入最多四位小数的数量');return}
+ x.setCustomValidity('')
+ let q=Math.round(Number(s)*10000)
+ if(!q)return
+ bag.set(i,q)
+ let other=$(x.closest('aside')?'list':'cart').querySelector('[data-i="'+i+'"] input')
+ if(other)other.value=q/10000
+ let sum=0n;for(let k of bag.keys())sum+=amount(k)
+ $('cart').querySelector('[data-i="'+i+'"] strong').textContent=money(amount(i))
+ $('total').textContent=$('mobile').querySelector('b').textContent=money(sum)
+})
+document.addEventListener('focusout',e=>{
+ let x=e.target;if(!x.matches('.step input'))return
+ let i=+x.closest('[data-i]').dataset.i
+ if(!x.validity.valid){toast('数量最多 6 位整数、4 位小数，已恢复上次有效值');x.setCustomValidity('')}
+ else if(Number(x.value.replace(/[，。]/g,'.'))===0){setQty(i,0);return}
+ x.value=(bag.get(i)||0)/10000
+})
+function closeCart(){document.body.classList.remove('open')}
+$('mobile').onclick=()=>document.body.classList.add('open')
+$('shade').onclick=$('back').onclick=closeCart
+$('clear').onclick=async()=>{if(await ask('清空购物车？','将移除已选的 '+bag.size+' 种商品，商品表仍会保留。')){bag.clear();render();summary();closeCart()}}
+loadFile({name:'采购报价单模板(1).xlsx'},{"heads": ["序号", "商品名称", "类别", "规格等级", "计量单位", "1月份报价(元)"], "prices": [5], "data": [["1", "晚粮甄选香软米(肇庆风味)", "包", "15kg", "米", "113.93"], ["2", "灿米", "包", "15kg", "米", "125.32"], ["3", "梅香米活道15kg", "包", "15kg", "米", "111.95"], ["4", "珍珠米", "斤", "散装", "米", "3.28"], ["5", "活道新家欢米", "元", "30斤/包", "米", "108.97"], ["6", "花生油(桶装压榨5L/一级)", "罐", "5L", "油", "139.69"], ["7", "非转调和油10L", "罐", "10L", "油", "159.43"], ["8", "非转调和油5L", "罐", "5L", "油", "83.22"], ["9", "鹰唛调和油", "桶", "桶装5L", "油", "89.17"], ["10", "鹰唛花生油", "桶", "桶装5L", "油", "113.93"], ["11", "广华米粉", "包", "方便食品", "面粉、包点类", "74.31"], ["12", "精制大碗面", "箱", "方便食品", "面粉、包点类", "30.51"], ["13", "扎丝(龙口粉丝)", "斤", "4.2斤/条", "面粉、包点类", "15.46"], ["14", "龙口粉丝(小包)180G", "包", "180g", "面粉、包点类", "4.66"], ["15", "碗面", "箱", "-", "面粉、包点类", "6.04"], ["16", "碗面金爵士散装1.75kg", "箱", "1.75kg", "面粉、包点类", "27.26"], ["17", "银丝粉广华5kg", "包", "5kg", "面粉、包点类", "58.95"], ["18", "银丝米粉广华(彩银)2kg", "包", "2kg", "面粉、包点类", "31.07"], ["19", "肇庆排粉", "斤", "7kg", "面粉、包点类", "5.85"], ["20", "散装生粉", "斤", "散装", "面粉、包点类", "3.81"], ["21", "风车生粉(靓)", "斤", "散装", "面粉、包点类", "4.16"], ["22", "普通面粉(高、中、低筋(糕点粉))", "斤", "散装", "面粉、包点类", ""], ["23", "粘米粉三象牌水磨500g", "包", "500g", "面粉、包点类", "9.22"], ["24", "自然盐粤盐250g", "包", "250g", "调味品类", "2.48"], ["25", "自然盐500g", "包", "500G", "调味品类", "2.77"], ["26", "腊味", "斤", "散装", "腊肠腊味", "31.7"], ["27", "腊鸭比", "斤", "散装", "腊肠腊味", "28.23"], ["28", "西式香肠", "斤", "散装", "腊肠腊味", "17.84"], ["29", "肇实", "斤", "散装", "干货类", "50.03"], ["30", "小米", "斤", "散装", "干货类", "7.09"], ["31", "八角", "斤", "散装", "干货类", "54.5"], ["32", "白果肉(脱壳)", "斤", "散装", "干货类", "15.36"], ["33", "白胡椒粒(干)", "斤", "散装", "干货类", "57.46"], ["34", "百合干", "斤", "散装", "干货类", "64.9"], ["35", "草果(干)", "斤", "散装", "干货类", "54.99"], ["36", "淡菜仔1000头", "斤", "散装", "干货类", "49.04"], ["37", "腐竹(片竹)", "斤", "散装", "干货类", "25.27"], ["38", "果皮(陈皮)", "斤", "散装", "干货类", "25.07"], ["39", "海草(干)", "斤", "散装", "干货类", "39.43"], ["40", "海带(干)", "斤", "散装", "干货类", "27.05"], ["41", "红豆", "斤", "散装", "干货类", "12.09"], ["42", "红腰豆", "斤", "散装", "干货类", "12.18"], ["43", "红枣新疆", "斤", "散装", "干货类", "13.37"], ["44", "花生肉一级", "斤", "散装", "干货类", "9.26"], ["45", "鸡骨草", "斤", "散装", "干货类", "20.11"], ["46", "剑花干", "斤", "散装", "干货类", "30.23"], ["47", "金钱草", "斤", "散装", "干货类", "21.6"], ["48", "金针菜干(黄花菜干)无硫", "斤", "散装", "干货类", "35.46"], ["49", "开边红枣", "斤", "散装", "干货类", "14.07"], ["50", "开边莲子(红莲)", "斤", "散装", "干货类", "33.49"], ["51", "开边肇实(中)", "斤", "散装", "干货类", "28.23"], ["52", "昆布", "斤", "散装", "干货类", "18.62"], ["53", "杞子一级", "斤", "散装", "干货类", "40.12"], ["54", "千斤拔", "斤", "散装", "干货类", "63.21"], ["55", "燕麦米(燕麦粒)", "斤", "散装", "干货类", "5.15"], ["56", "雪耳无硫磺", "斤", "散装", "干货类", "40.12"], ["57", "支竹一级", "斤", "散装", "干货类", "23.57"], ["58", "紫菜(无沙紫菜)", "斤", "散装", "干货类", "87.67"], ["59", "菜干", "斤", "干货", "干货类", "27.26"], ["60", "花生仁", "斤", "干货", "干货类", "9.26"], ["61", "干冬菇", "斤", "干货", "干货类", "53.01"], ["62", "枸杞子", "斤", "干货", "干货类", "36.66"], ["63", "紫菜", "包", "干货", "干货类", "2.97"], ["64", "木耳", "斤", "干货", "干货类", "27.26"], ["65", "靓冬菇", "斤", "干货", "干货类", "53.3"], ["66", "冬菇", "斤", "干货", "干货类", "53.3"], ["67", "靓剑花", "斤", "干货", "干货类", "32.69"], ["68", "木棉花", "斤", "干货", "干货类", "15.06"], ["69", "党参", "斤", "干货", "干货类", "115.71"], ["70", "雪耳", "斤", "干货", "干货类", "40.12"], ["71", "香信", "斤", "干货", "干货类", "60.43"], ["72", "土茯苓", "斤", "干货", "干货类", "36.66"], ["73", "茯苓", "斤", "干货", "干货类", "36.66"], ["74", "开边中肇实", "斤", "干货", "干货类", "28.52"], ["75", "五指毛桃", "斤", "干货", "干货类", "45.38"], ["76", "蜜枣", "斤", "干货", "干货类", "10.9"], ["77", "玉竹", "斤", "干货", "干货类", "60.24"], ["78", "香叶", "斤", "干货", "干货类", "36.17"], ["79", "靓陈皮", "斤", "干货", "干货类", "87.19"], ["80", "无花果", "斤", "干货", "干货类", "40.12"], ["81", "夏枯草", "斤", "干货", "干货类", "33.99"], ["82", "白冰糖", "斤", "散装", "调味品类", "5.95"], ["83", "白砂糖(斤)", "斤", "散装", "调味品类", "5.15"], ["84", "安多夫腌粉调味料家乐", "瓶", "453.6g", "调味品类", "16.82"], ["85", "百焗易盐焗粉海天180g", "盒", "180g/盒(6小包)", "调味品类", "10.09"], ["86", "百焗易盐焗粉海天500g", "包", "500g", "调味品类", "17.42"], ["87", "草菇老抽海天1.9L", "瓶", "1.9L", "调味品类", "24.77"], ["88", "草菇老抽海天500ml", "瓶", "500ml", "调味品类", "8.92"], ["89", "叉烧酱海天锦上鲜280g", "瓶", "280g*15", "调味品类", "7.93"], ["90", "醋东官大红浙600ml", "瓶", "600ml", "调味品类", "4.95"], ["91", "醋精东官600ml", "瓶", "600ml", "调味品类", "6.74"], ["92", "番茄沙司凤球唛660g", "瓶", "660g", "调味品类", "13.07"], ["93", "风味豆豉酱老干妈280g", "瓶", "280g", "调味品类", "11.58"], ["94", "风味南乳东古320g", "瓶", "320g", "调味品类", "9.61"], ["95", "复配着色剂(油性橙色)富田250g", "瓶", "250g", "调味品类", "35.31"], ["96", "广东米酒610ML", "瓶", "610ML", "调味品类", "4.16"], ["97", "红荔牌红米酒610ml", "瓶", "610ML", "调味品类", "14.47"], ["98", "红片糖", "斤", "散装", "调味品类", "5.65"], ["99", "黄豆豉(幕村)", "斤", "散装", "调味品类", "7.24"], ["100", "鸡粉家乐2kg", "瓶", "2kg", "调味品类", "85"], ["101", "酱油(特级鲜味)厨邦1、631", "瓶", "1.63L", "调味品类", "26.06"], ["102", "金字蚝油海天6KG", "瓶", "6KG", "调味品类", "49.54"], ["103", "辣腐乳广合335g", "瓶", "335g", "调味品类", "10.7"], ["104", "南乳陈传3.12kg", "瓶", "3.12kg", "调味品类", "44.09"], ["105", "南乳陈传大方338g", "瓶", "338g", "调味品类", "15.16"], ["106", "郫县豆瓣酱鹃蕊牌", "罐", "1KG", "调味品类", "12.89"], ["107", "十三香王守义45g", "盒", "45g", "调味品类", "4.46"], ["108", "食用小苏打", "包", "200g", "调味品类", "4.95"], ["109", "蒜蓉辣椒酱厨邦210g", "瓶", "210G", "调味品类", "7.74"], ["110", "小南乳东古3.1kg", "罐", "3.1kg", "调味品类", "51.32"], ["111", "新冰片糖(黄片糖)", "斤", "散装", "调味品类", "5.65"], ["112", "原晒香脆皮片(靓萝卜粒)", "斤", "散装", "副食类", "6.25"], ["113", "原晒萝卜条(钟豪/永达/粤源)", "斤", "散装", "副食类", "6.04"], ["114", "原味黄豆酱海天800g", "瓶", "800g", "调味品类", "14.37"], ["115", "柱候酱海天380g", "瓶", "380g", "调味品类", "9.61"], ["116", "甘竹罐头鱼", "罐", "227g", "调味品类", "19.62"], ["117", "东古调味生抽", "桶", "10L", "调味品类", "46.44"], ["118", "东古一品鲜", "罐", "1.6L", "调味品类", "26.06"], ["119", "东古一品鲜", "桶", "5L", "调味品类", "26.06"], ["120", "红米酒", "支", "610ml", "调味品类", "14.37"], ["121", "海天柱候酱", "瓶", "380g", "调味品类", "9.61"], ["122", "海天柱候酱", "瓶", "240g", "调味品类", "9.61"], ["123", "海天柱候酱", "桶", "6.5kg", "调味品类", "9.61"], ["124", "厨邦生抽", "罐", "1.63L", "调味品类", "30.23"], ["125", "厨邦生抽", "罐", "5L", "调味品类", "30.23"], ["126", "厨邦鸡粉", "罐", "1kg", "调味品类", "33.99"], ["127", "东古草菇老抽", "瓶", "500ml", "调味品类", "30.27"], ["128", "凤仙花冰花酸梅酱", "瓶", "302g", "调味品类", "6.25"], ["129", "东官白醋", "支", "600ml", "调味品类", "10.01"], ["130", "海天上等耗油", "罐", "6kg", "调味品类", "48.84"], ["131", "海天蒜蓉酱", "汁", "260g", "调味品类", "9.01"], ["132", "海天添丁甜醋", "汁", "450ml", "调味品类", "9.01"], ["133", "海天盐焗鸡粉", "盒", "180g", "调味品类", "9.51"], ["134", "家乐鸡粉", "罐", "1kg", "调味品类", "30.91"], ["135", "阳江黑豆鼓", "盒", "农副产品", "调味品类", "8.32"], ["136", "白肠", "斤", "-", "副食", "35.97"], ["137", "白壳鸡蛋", "斤", "新鲜完整", "副食", "7.14"], ["138", "冲菜(长身)", "斤", "-", "副食", "6.15"], ["139", "豆豉", "斤", "-", "副食", "6.64"], ["140", "豆腐", "斤", "-", "副食", "2.72"], ["141", "豆腐皮", "斤", "-", "副食", "10.9"], ["142", "豆腐整(板)8.8斤", "斤", "-", "副食", "16.15"], ["143", "浮皮", "斤", "-", "副食", "67.87"], ["144", "海底椰", "斤", "-", "副食", "32.69"], ["145", "红壳鸡蛋", "斤", "新鲜完整", "副食", "6.74"], ["146", "鸡蛋", "斤", "-", "副食", "7.24"], ["147", "莲塘无公害鸡蛋(斤)", "斤", "-", "副食", "8.92"], ["148", "梅菜", "斤", "-", "副食", "4.95"], ["149", "皮蛋", "个", "-", "副食", "1.89"], ["150", "酸菜", "斤", "-", "副食", "5.37"], ["151", "酸豆角", "斤", "-", "副食", "6.64"], ["152", "酸笋", "斤", "-", "副食", "6.33"], ["153", "咸鸭蛋", "斤", "去泥", "副食", "8.82"], ["154", "鸭蛋", "斤", "新鲜完整", "副食", "8.22"], ["155", "油炸", "斤", "-", "副食", "10.9"], ["156", "原晒香脆皮片(靓萝卜卜粒)", "斤", "-", "副食", "6.25"], ["157", "梅香咸鱼", "斤", "-", "副食", "65.38"], ["158", "豆腐干", "斤", "-", "副食", "9.61"], ["159", "腊鸭条", "斤", "-", "副食", "23.78"], ["160", "榨菜头", "斤", "-", "副食", "4.76"], ["161", "乌江榨菜", "包", "88g", "副食", "2.48"], ["162", "炸支竹", "斤", "-", "副食", "28.73"], ["163", "冻鸭二节", "斤", "-", "副食(冰鲜)", "13.37"], ["164", "冻鸭掌", "斤", "-", "副食(冰鲜)", "26.54"], ["165", "红肠", "斤", "-", "副食(冰鲜)", "17.13"], ["166", "鱼蛋", "斤", "-", "副食(冰鲜)", "13.58"], ["167", "冻鸡腿", "斤", "-", "副食(冰鲜)", "13.67"], ["168", "墨鱼丸", "斤", "-", "副食(冰鲜)", "21.6"], ["169", "墨鱼饼", "斤", "-", "副食(冰鲜)", "21.79"], ["170", "牛筋丸", "斤", "-", "副食(冰鲜)", "25.27"], ["171", "猪肉丸", "斤", "-", "副食(冰鲜)", "24.08"], ["172", "鸡胸肉", "斤", "-", "副食(冰鲜)", "12.89"], ["173", "鸡翅尖", "斤", "-", "副食(冰鲜)", "10.9"], ["174", "红三鱼", "斤", "-", "副食(冰鲜)", "26.26"], ["175", "鸡全翅", "斤", "-", "副食(冰鲜)", "19.62"], ["176", "冰鸭肾球", "斤", "-", "副食(冰鲜)", "24.77"], ["177", "冰冻靓带鱼", "斤", "-", "副食(冰鲜)", "22.6"], ["178", "冰冻鸡中翅", "斤", "-", "副食(冰鲜)", "25.75"], ["179", "腊肠", "斤", "-", "副食肉", "45.08"], ["180", "腊肉", "斤", "-", "副食肉", "46.06"], ["181", "腊鸭", "斤", "-", "副食肉", "46.06"], ["182", "烧腩", "斤", "-", "副食肉", "49.54"], ["183", "烧鸭", "斤", "-", "副食肉", "24.77"], ["184", "生晒腊肉", "斤", "-", "副食肉", "46.06"], ["185", "生晒腊鸭", "斤", "-", "副食肉", "46.06"], ["186", "精选牛腩", "斤", "-", "肉(鲜)", "42.21"], ["187", "精选牛肉", "斤", "-", "肉(鲜)", "52.5"], ["188", "牛腱子肉", "斤", "新鲜", "肉(鲜)", "52.5"], ["189", "牛腩", "斤", "新鲜", "肉(鲜)", "40.92"], ["190", "牛排骨", "斤", "-", "肉(鲜)", "36.86"], ["191", "牛肉", "斤", "新鲜", "肉(鲜)", "51.03"], ["192", "猪大肠", "斤", "-", "肉(鲜)", "17.84"], ["193", "猪肝", "斤", "-", "肉(鲜)", "11.89"], ["194", "猪骨", "斤", "-", "肉(鲜)", "17.84"], ["195", "猪红", "斤", "-", "肉(鲜)", "2.87"], ["196", "猪花腩", "斤", "-", "肉(鲜)", "17.13"], ["197", "猪脚", "斤", "-", "肉(鲜)", "19.8"], ["198", "猪脚(斩件)", "斤", "-", "肉(鲜)", "19.8"], ["199", "猪精瘦肉", "斤", "新鲜", "肉(鲜)", "19.8"], ["200", "猪精选花腩", "斤", "-", "肉(鲜)", "17.84"], ["201", "猪精选梅肉", "斤", "-", "肉(鲜)", "21.79"], ["202", "猪肋条肉", "斤", "新鲜", "肉(鲜)", "17.34"], ["203", "猪利", "斤", "-", "肉(鲜)", "16.84"], ["204", "猪龙骨(脊骨)", "斤", "-", "肉(鲜)", "17.34"], ["205", "猪龙骨(斩件)", "斤", "-", "肉(鲜)", "17.34"], ["206", "猪梅肉(脊梅)", "斤", "-", "肉(鲜)", "21.79"], ["207", "猪排骨", "斤", "新鲜", "肉(鲜)", "34.47"], ["208", "猪去皮上肉", "斤", "-", "肉(鲜)", "18.33"], ["209", "猪肉筋", "斤", "-", "肉(鲜)", "27.74"], ["210", "猪肉筋(猪板筋)", "斤", "-", "肉(鲜)", "25.27"], ["211", "猪上肉", "斤", "-", "肉(鲜)", "15.16"], ["212", "猪手", "斤", "-", "肉(鲜)", "21.79"], ["213", "猪瘦肉", "斤", "-", "肉(鲜)", "18.62"], ["214", "猪尾", "斤", "-", "肉(鲜)", "20.11"], ["215", "猪五花腩", "斤", "-", "肉(鲜)", "18.62"], ["216", "猪有皮上肉", "斤", "新鲜", "肉(鲜)", "16.65"], ["217", "猪睁", "斤", "-", "肉(鲜)", "19.32"], ["218", "猪横腑", "条", "-", "肉(鲜)", "10.9"], ["219", "猪肚", "斤", "-", "肉(鲜)", "38.15"], ["220", "猪心", "斤", "-", "肉(鲜)", "26.26"], ["221", "猪筒骨", "斤", "-", "肉(鲜)", "16.84"], ["222", "去皮花腩", "斤", "-", "肉(鲜)", "18.83"], ["223", "排骨边", "斤", "-", "肉(鲜)", "26.75"], ["224", "夹心猪肉", "斤", "-", "肉(鲜)", "18.13"], ["225", "夹心瘦肉", "斤", "-", "肉(鲜)", "21.79"], ["226", "猪肉胶", "斤", "-", "肉(鲜)", "15.86"], ["227", "猪面肉带骨", "斤", "-", "肉(鲜)", "23.08"], ["228", "猪脊骨", "斤", "-", "肉(鲜)", "17.84"], ["229", "猪板骨(扇骨)", "斤", "-", "肉(鲜)", "19.8"], ["230", "筒骨", "斤", "-", "肉(鲜)", "17.34"], ["231", "猪头皮(带猪耳)", "斤", "-", "肉(鲜)", "15.86"], ["232", "净猪头皮(不猪耳)", "斤", "-", "肉(鲜)", "13.88"], ["233", "猪耳朵(净)", "斤", "-", "肉(鲜)", "26.75"], ["234", "猪面肉", "斤", "-", "肉(鲜)", "23.78"], ["235", "猪头骨", "斤", "-", "肉(鲜)", "8.92"], ["236", "猪嘴角", "斤", "-", "肉(鲜)", "16.84"], ["237", "猪肺", "只", "-", "肉(鲜)", "5.25"], ["238", "猪小肚", "只", "-", "肉(鲜)", "10.9"], ["239", "粉肠", "斤", "-", "肉(鲜)", "17.84"], ["240", "生肠", "斤", "-", "肉(鲜)", "17.84"], ["241", "瘦肉碎", "斤", "-", "肉(鲜)", "18.83"], ["242", "猪七寸", "条", "-", "肉(鲜)", "16.84"], ["243", "猪腰", "只", "-", "肉(鲜)", "13.88"], ["244", "猪横利", "条", "-", "肉(鲜)", "10.9"], ["245", "猪利(猪舌)", "斤", "-", "肉(鲜)", "19.8"], ["246", "净猪利", "斤", "-", "肉(鲜)", "21.79"], ["247", "猪肚(带裙)", "斤", "-", "肉(鲜)", "46.36"], ["248", "净猪肚", "斤", "-", "肉(鲜)", "45.08"], ["249", "肥肉头(去皮)", "斤", "-", "肉(鲜)", "5.44"], ["250", "猪板油", "斤", "-", "肉(鲜)", "6.94"], ["251", "光麻鸡", "斤", "-", "肉(鲜禽)", "17.63"], ["252", "光麻鸭", "斤", "-", "肉(鲜禽)", "16.65"], ["253", "光草鹅", "斤", "-", "肉(鲜禽)", "28.52"], ["254", "鸡脚", "斤", "-", "肉(鲜禽)", "23.28"], ["255", "鸡肉", "斤", "白条鸡、开膛/上等", "肉(鲜禽)", "16.65"], ["256", "麻鸡", "斤", "-", "肉(鲜禽)", "18.62"], ["257", "鸭肉", "斤", "新鲜", "肉(鲜禽)", "13.67"], ["258", "优质麻鸡", "斤", "-", "肉(鲜禽)", "19.62"], ["259", "优质麻鸭", "斤", "-", "肉(鲜禽)", "18.62"], ["260", "草鹅", "斤", "-", "新鲜净重", "25.57"], ["261", "光百日鹅", "斤", "-", "新鲜净重", "31.5"], ["262", "竹丝鸡", "斤", "-", "新鲜净重", "18.62"], ["263", "麻鸭", "斤", "-", "新鲜净重", "16.65"], ["264", "老鸭(鸭姆)", "只", "-", "新鲜净重", "82.72"], ["265", "扇鸡", "斤", "-", "新鲜净重", "29.51"], ["266", "麻鸡(花鸡)", "斤", "-", "新鲜净重", "23.57"], ["267", "三黄鸡", "斤", "-", "新鲜净重", "23.28"], ["268", "水鸭(普通)", "只", "-", "新鲜净重", "47.35"], ["269", "白鸽(中鸽)", "只", "-", "新鲜净重", "33.49"], ["270", "老鸽", "只", "-", "新鲜净重", "59.44"], ["271", "清远鸡", "斤", "-", "新鲜净重", "25.27"], ["272", "老母鸡", "斤", "-", "新鲜净重", "23.28"], ["273", "白鸭", "斤", "-", "新鲜净重", "14.17"], ["274", "番鸭", "斤", "-", "新鲜净重", "18.62"], ["275", "青头鸭", "只", "-", "新鲜净重", "97.08"], ["276", "鸡壳", "斤", "-", "新鲜净重", "13.18"], ["277", "山羊羊腩", "斤", "-", "肉(鲜)", "53.3"], ["278", "山羊羊排", "斤", "-", "肉(鲜)", "47.06"], ["279", "山羊羊肚", "斤", "-", "肉(鲜)", "0"], ["280", "山羊羊肉", "斤", "-", "肉(鲜)", "52.5"], ["281", "草鱼", "斤", "2000克左右一条/活体", "肉(鱼类)", "16.65"], ["282", "柴鱼", "斤", "-", "肉(鱼类)", "54"], ["283", "带鱼", "斤", "1500克左右一条/冷冻", "肉(鱼类)", "22.6"], ["284", "多春鱼", "斤", "-", "肉(鱼类)", "24.97"], ["285", "海虾", "斤", "长10cm左右/冻或活体", "肉(鱼类)", "0"], ["286", "河虾", "斤", "长5cm左右/冻或活体", "肉(鱼类)", ""], ["287", "黄鱼", "斤", "300克左右一条/冷冻", "肉(鱼类)", ""], ["288", "基围虾", "斤", "长10cm左右/冻或活体", "肉(鱼类)", ""], ["289", "鲫鱼", "斤", "350克左右一条/活体", "肉(鱼类)", "16.15"], ["290", "鲫鱼(中)", "斤", "-", "肉(鱼类)", "21.1"], ["291", "鲢鱼", "斤", "750克左右一条/活体", "肉(鱼类)", "13.47"], ["292", "鲈鱼", "斤", "500克以上一条/活体", "肉(鱼类)", "28.73"], ["293", "罗非鱼", "斤", "750克左右一条/活体", "肉(鱼类)", "14.07"], ["294", "钳鱼", "斤", "-", "肉(鱼类)", "16.34"], ["295", "杉尾鱼", "斤", "-", "肉(鱼类)", "16.34"], ["296", "苏鱼头", "斤", "-", "肉(鱼类)", "22.4"], ["297", "塘鲤鱼", "斤", "-", "肉(鱼类)", "16.15"], ["298", "皖鱼", "斤", "-", "肉(鱼类)", "18.83"], ["299", "鳙鱼", "斤", "1500克左右一条/活体", "肉(鱼类)", "12.89"], ["300", "鱼头", "斤", "-", "肉(鱼类)", "23.08"], ["301", "大生鱼(2斤以上)", "斤", "-", "肉(鱼类)", "26.26"], ["302", "苏鱼腩", "斤", "-", "肉(鱼类)", "14.07"], ["303", "苏鱼(3-7斤)", "斤", "-", "肉(鱼类)", "15.06"], ["304", "本地鲫鱼(1斤上)", "斤", "-", "肉(鱼类)", "29.51"], ["305", "鲮鱼胶", "斤", "-", "肉(鱼类)", "29.23"], ["306", "本地塘鳜", "斤", "-", "肉(鱼类)", "19.8"], ["307", "大皖鱼腩", "斤", "-", "肉(鱼类)", "24.57"], ["308", "剥皮牛咸鱼", "斤", "-", "肉(鱼类)", "27.74"], ["309", "泥鳅", "斤", "-", "肉(鱼类)", "20.11"], ["310", "金针菇", "斤", "-", "食用菌", "7.04"], ["311", "鲜冬菇", "斤", "-", "食用菌", "11.89"], ["312", "平菇", "斤", "-", "食用菌", "9.91"], ["313", "海鲜菇", "斤", "-", "食用菌", "10.39"], ["314", "豆芽(黄豆)", "斤", "-", "蔬菜", "2.19"], ["315", "豆芽(绿豆)", "斤", "-", "蔬菜", "2.19"], ["316", "黑木耳(大)一级", "斤", "-", "蔬菜", "5.44"], ["317", "黑木耳二级", "斤", "-", "蔬菜", "4.46"], ["318", "甜玉米", "斤", "-", "蔬菜", "5.74"], ["319", "鲜淮山", "斤", "-", "蔬菜", "6.25"], ["320", "芋头", "斤", "-", "蔬菜", "6.74"], ["321", "白豆角", "斤", "-", "蔬菜(瓜豆)", "7.43"], ["322", "白瓜", "斤", "-", "蔬菜(瓜豆)", "4.26"], ["323", "白萝卜", "斤", "新鲜一级", "蔬菜(瓜豆)", "2.02"], ["324", "大土豆(马铃薯)", "斤", "-", "蔬菜(瓜豆)", "3.47"], ["325", "冬瓜", "斤", "-", "蔬菜(瓜豆)", "2.28"], ["326", "豆角", "斤", "-", "蔬菜(瓜豆)", "4.16"], ["327", "番茄", "斤", "-", "蔬菜(瓜豆)", "4.26"], ["328", "番薯", "斤", "-", "蔬菜(瓜豆)", "3.87"], ["329", "番薯(靓细条)", "斤", "-", "蔬菜(瓜豆)", "3.87"], ["330", "番薯(细条)", "斤", "-", "蔬菜(瓜豆)", "3.87"], ["331", "番薯红心(1斤左右)", "斤", "-", "蔬菜(瓜豆)", "3.96"], ["332", "粉葛(长)", "斤", "-", "蔬菜(瓜豆)", "6.74"], ["333", "荷兰豆", "斤", "-", "蔬菜(瓜豆)", "10.1"], ["334", "红萝卜", "斤", "新鲜一级", "蔬菜(瓜豆)", "2.87"], ["335", "红萝卜(中条)", "斤", "-", "蔬菜(瓜豆)", "3.28"], ["336", "节瓜", "斤", "-", "蔬菜(瓜豆)", "3.37"], ["337", "节瓜(长瓜短毛)", "斤", "-", "蔬菜(瓜豆)", "3.37"], ["338", "苦瓜", "斤", "新鲜一级", "蔬菜(瓜豆)", "4.06"], ["339", "莲藕", "斤", "新鲜一级", "蔬菜(瓜豆)", "5.44"], ["340", "绿皮丝瓜(长)", "斤", "-", "蔬菜(瓜豆)", "4.16"], ["341", "木瓜", "斤", "-", "蔬菜(瓜豆)", "4.76"], ["342", "南瓜", "斤", "新鲜一级", "蔬菜(瓜豆)", "2.28"], ["343", "茄子", "斤", "新鲜一级", "蔬菜(瓜豆)", "3.28"], ["344", "青豆角", "斤", "新鲜一级", "蔬菜(瓜豆)", "4.16"], ["345", "青瓜", "斤", "-", "蔬菜(瓜豆)", "3.66"], ["346", "青尖椒", "斤", "新鲜一级", "蔬菜(瓜豆)", "4.16"], ["347", "青皮冬瓜", "斤", "新鲜一级", "蔬菜(瓜豆)", "2.19"], ["348", "丝瓜", "斤", "新鲜一级", "蔬菜(瓜豆)", "4.16"], ["349", "蒜苔", "斤", "新鲜一级", "蔬菜(瓜豆)", "7.43"], ["350", "土豆", "斤", "新鲜一级", "蔬菜(瓜豆)", "2.67"], ["351", "莴笋", "斤", "新鲜一级", "蔬菜(瓜豆)", "3.28"], ["352", "西红柿", "斤", "新鲜一级", "蔬菜(瓜豆)", "3.96"], ["353", "鲜青豆粒", "斤", "-", "蔬菜(瓜豆)", "5.44"], ["354", "香芋南瓜", "斤", "-", "蔬菜(瓜豆)", "3.18"], ["355", "香芋头", "斤", "-", "蔬菜(瓜豆)", "6.64"], ["356", "白菜仔", "斤", "-", "蔬菜(叶菜)", "4.16"], ["357", "白苋菜", "斤", "新鲜一级", "蔬菜(叶菜)", "6.74"], ["358", "本地菜心", "斤", "新鲜一级", "蔬菜(叶菜)", "5.25"], ["359", "菠菜", "斤", "新鲜一级", "蔬菜(叶菜)", "5.25"], ["360", "菜心本地", "斤", "-", "蔬菜(叶菜)", "5.25"], ["361", "迟菜心", "斤", "-", "蔬菜(叶菜)", "5.25"], ["362", "大白菜", "斤", "新鲜一级", "蔬菜(叶菜)", "2.28"], ["363", "大头青", "斤", "-", "蔬菜(叶菜)", "3.28"], ["364", "番薯苗", "斤", "-", "蔬菜(叶菜)", "4.16"], ["365", "花菜", "斤", "新鲜一级", "蔬菜(叶菜)", "4.26"], ["366", "剑菜(尖剑)", "斤", "-", "蔬菜(叶菜)", "3.96"], ["367", "芥兰", "斤", "新鲜一级", "蔬菜(叶菜)", "6.25"], ["368", "韭菜", "斤", "新鲜一级", "蔬菜(叶菜)", "4.76"], ["369", "韭黄", "斤", "-", "蔬菜(叶菜)", "10.2"], ["370", "马齿苋(马史苋)", "斤", "-", "蔬菜(叶菜)", "5.44"], ["371", "荞仔", "斤", "-", "蔬菜(叶菜)", "6.94"], ["372", "上海青", "斤", "新鲜一级", "蔬菜(叶菜)", "3.96"], ["373", "生菜本地", "斤", "-", "蔬菜(叶菜)", "3.47"], ["374", "生菜云南", "斤", "-", "蔬菜(叶菜)", "3.47"], ["375", "水东芥菜", "斤", "新鲜一级", "蔬菜(叶菜)", "3.28"], ["376", "水空心菜", "斤", "新鲜一级", "蔬菜(叶菜)", "5.44"], ["377", "蒜苗(大蒜)", "斤", "-", "蔬菜(叶菜)", "4.46"], ["378", "通菜(白根通心菜)", "斤", "-", "蔬菜(叶菜)", "4.76"], ["379", "通菜(青根通心菜)", "斤", "-", "蔬菜(叶菜)", "4.76"], ["380", "娃娃菜(黄心菜散装)", "斤", "-", "蔬菜(叶菜)", "3.28"], ["381", "西兰花", "斤", "-", "蔬菜(叶菜)", "5.74"], ["382", "西芹", "斤", "新鲜一级", "蔬菜(叶菜)", "3.28"], ["383", "西洋菜", "斤", "新鲜一级", "蔬菜(叶菜)", "4.46"], ["384", "苋菜", "斤", "-", "蔬菜(叶菜)", "5.25"], ["385", "椰菜", "斤", "新鲜一级", "蔬菜(叶菜)", "3.28"], ["386", "椰菜花", "斤", "-", "蔬菜(叶菜)", "4.46"], ["387", "椰菜花(散花)", "斤", "-", "蔬菜(叶菜)", "4.46"], ["388", "油麦菜本地", "斤", "-", "蔬菜(叶菜)", "3.76"], ["389", "油麦菜云南", "斤", "-", "蔬菜(叶菜)", "3.76"], ["390", "圆剑菜", "斤", "-", "蔬菜(叶菜)", "4.35"], ["391", "紫苏", "斤", "-", "蔬菜(叶菜)", "6.74"], ["392", "青椒", "斤", "-", "蔬菜", "4.46"], ["393", "粉葛", "斤", "-", "蔬菜", "7.93"], ["394", "香芋", "斤", "-", "蔬菜", "6.44"], ["395", "枸杞", "斤", "-", "蔬菜", "6.44"], ["396", "马蹄肉", "斤", "-", "蔬菜", "12.39"], ["397", "马蹄", "斤", "-", "蔬菜", "9.22"], ["398", "鱼腥草", "斤", "-", "蔬菜", "11.69"], ["399", "春菜", "斤", "-", "蔬菜", "3.76"], ["400", "糯玉米", "斤", "-", "蔬菜", "5.74"], ["401", "子姜", "斤", "-", "蔬菜(佐料)", "12.89"], ["402", "红尖椒", "斤", "-", "蔬菜(佐料)", "5.95"], ["403", "长线椒", "斤", "-", "蔬菜(佐料)", "5.74"], ["404", "芫茜", "斤", "-", "蔬菜(佐料)", "8.92"], ["405", "彩椒(红色)", "斤", "-", "蔬菜(佐料)", "8.92"], ["406", "葱", "斤", "-", "蔬菜(佐料)", "6.74"], ["407", "大肉姜", "斤", "-", "蔬菜(佐料)", "10.2"], ["408", "红葱头(干葱)本地", "斤", "-", "蔬菜(佐料)", "12.89"], ["409", "青圆椒", "斤", "-", "蔬菜(佐料)", "4.76"], ["410", "生姜", "斤", "新鲜一级", "蔬菜(佐料)", "7.14"], ["411", "蒜肉", "斤", "-", "蔬菜(佐料)", "7.14"], ["412", "蒜头", "斤", "新鲜一级", "蔬菜(佐料)", "7.93"], ["413", "鲜沙姜", "斤", "-", "蔬菜(佐料)", "22.78"], ["414", "香芹本地", "斤", "-", "蔬菜(佐料)", "5.44"], ["415", "新姜", "斤", "-", "蔬菜(佐料)", "7.93"], ["416", "洋葱头(洋葱)", "斤", "-", "蔬菜(佐料)", "3.28"], ["417", "指天椒(红色)", "斤", "-", "蔬菜(佐料)", "12.89"], ["418", "煎酿三宝", "斤", "-", "熟食", "25.57"], ["419", "咸香鸡", "斤", "-", "熟食", "28.23"], ["420", "豉油鸡", "斤", "-", "熟食", "28.23"], ["421", "叉烧", "斤", "-", "熟食", "48.35"], ["422", "卤水鸭掌", "斤", "-", "熟食", "39.13"], ["423", "卤水鸭亦", "斤", "-", "熟食", "25.27"], ["424", "猪肉酿油炸", "斤", "-", "熟食", "24.77"], ["425", "鱼肉酿尖椒", "斤", "-", "熟食", "25.27"], ["426", "卤猪耳朵", "斤", "-", "熟食", "47.35"], ["427", "卤水肾球", "斤", "-", "熟食", "48.35"]]})
+</script></html>
