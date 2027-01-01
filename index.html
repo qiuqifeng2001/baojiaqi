@@ -264,6 +264,7 @@ async function copyQuote(archive){
   rows.push(line)
  }
  if(archive)rows.push('','共'+index+'种商品','合计：'+yuan(sum))
+ rows.push('\n')
  const value=rows.join('\n')
  output.replaceChildren()
  const success=()=>{panel.close();toast(archive?'备份留档已复制':'供应商清单已复制')}
