@@ -13,7 +13,10 @@
 #categories button[aria-pressed=true]{background:white;color:#106448;box-shadow:inset 4px 0 #106448;font-weight:bold}
 #list{display:block}
 article{border:0;border-bottom:1px solid #edf1eb;border-radius:0;padding:11px 16px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
-article b{flex:1 1 96px;font-weight:500}
+article .product-info{flex:1 1 96px;min-width:0;overflow-wrap:anywhere}
+article .product-info b{display:block;font-weight:500}
+article .unit-price{display:block;margin-top:3px;color:#686e73;font-size:13px;font-weight:400;line-height:1.4}
+@media(max-width:560px){article .unit-price{font-size:12px}}
 article.chosen{background:#f2faf5;border-color:#dceae2}
 .ctrl{margin-left:auto}
 .item .ctrl{margin-left:0}
@@ -25,9 +28,9 @@ article.chosen{background:#f2faf5;border-color:#dceae2}
 #exportPanel .row button{flex:1;padding:12px 5px}
 #output{text-align:center;font-size:14px}
 #output:not(:empty){margin-top:18px}
-#output img,#output textarea{width:100%;display:block;margin:12px 0;border:1px solid #dae7dd;border-radius:10px}
+#output textarea{width:100%;display:block;margin:12px 0;border:1px solid #dae7dd;border-radius:10px}
 #output textarea{height:210px;padding:10px;font-size:16px}
-#output a{display:block;text-decoration:none}
+
 #monthLabel{color:#cf2027;font-size:17px;white-space:nowrap}
 @media(max-width:420px){#quoteActions{flex-direction:column-reverse;gap:2px;align-items:flex-end}#monthLabel{font-size:15px}#change{padding:3px 9px;font-size:12px}}
 </style>
@@ -54,7 +57,7 @@ article.chosen{background:#f2faf5;border-color:#dceae2}
 <aside><div class="bar"><div class="row"><button id="back" aria-label="关闭购物车">收起</button><h2>购物车 <small id="kinds"></small></h2></div><button class="muted" id="clear">清空</button></div>
 <div id="cart"></div><div class="foot"><b>合计</b><strong id="total" aria-live="polite"></strong><button class="primary" id="exportBtn" hidden>导出</button></div></aside></section>
 </main><div id="msg" role="status" hidden></div><dialog id="modal"><form method="dialog"><h2 id="title"></h2><p id="desc"></p><select id="columns" aria-label="报价列"></select><div class="bar"><button value="cancel" class="outline">取消</button><button class="primary" value="ok" id="ok">确定</button></div></form></dialog>
-<dialog id="exportPanel" aria-label="导出报价单"><div class="bar"><h2>导出报价单</h2><button class="muted" id="done">关闭</button></div><div class="row"><button class="outline" id="saveImage">导出图片</button><button class="primary" id="copyText">导出文字</button></div><div id="output" role="status"></div></dialog>
+<dialog id="exportPanel" aria-label="导出报价单"><div class="bar"><h2>导出报价单</h2><button class="muted" id="done">关闭</button></div><div class="row"><button class="outline" id="supplier">供应商</button><button class="primary" id="archive">备份留档</button></div><div id="output" role="status"></div></dialog>
 <script>
 
 async function parseExcel(file){
@@ -151,7 +154,7 @@ function controls(i){
 }
 let active='',categories=[]
 function card(t){
- return '<article data-i="'+t.i+'" class="'+(bag.has(t.i)?'chosen':'')+'"><b>'+esc(t.name)+'</b><div class="ctrl">'+controls(t.i)+'</div></article>'
+ return '<article data-i="'+t.i+'" class="'+(bag.has(t.i)?'chosen':'')+'"><div class="product-info"><b>'+esc(t.name)+'</b><small class="unit-price">'+money(t.cents)+' / '+esc(t.unit)+(t.missing?'（未报价）':'')+'</small></div><div class="ctrl">'+controls(t.i)+'</div></article>'
 }
 function render(){
  const words=$('query').value.toLowerCase().trim().split(/\s+/)
@@ -241,78 +244,35 @@ $('exportBtn').onclick=()=>{
 }
 $('done').onclick=()=>panel.close()
 panel.onclose=()=>output.replaceChildren()
-function quote(){
- const d=new Date(), date=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'
+$('supplier').onclick=()=>copyQuote(false)
+$('archive').onclick=()=>copyQuote(true)
+async function copyQuote(archive){
+ const d=new Date()
+ d.setDate(d.getDate()+1)
+ const date=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'
  const yuan=n=>money(n).slice(1)+'元'
- let sum=0n,rows=[]
+ const rows=[date,'']
+ let sum=0n,index=0
  for(const [i,q] of bag){
-  const t=goods[i],sub=amount(i)
-  sum+=sub
-  rows.push((rows.length+1)+'. '+t.name.replace(/\s+/g,' ')+'  '+q/10000+t.unit+' × '+yuan(t.cents)+' = '+yuan(sub)+(t.missing?'（未报价）':''))
+  const t=goods[i]
+  let line=(++index)+'. '+t.name.replace(/\s+/g,' ')+'  '+q/10000+t.unit
+  if(archive){
+   const sub=amount(i)
+   sum+=sub
+   line+=' × '+yuan(t.cents)+' = '+yuan(sub)+(t.missing?'（未报价）':'')
+  }
+  rows.push(line)
  }
- return {date,rows,count:'共'+rows.length+'种商品',total:'合计：'+yuan(sum)}
-}
-$('copyText').onclick=async()=>{
- const {date,rows,count,total}=quote()
- const value=['【采购报价单】',date,'',...rows,'',count,total].join('\n')
+ if(archive)rows.push('','共'+index+'种商品','合计：'+yuan(sum))
+ const value=rows.join('\n')
  output.replaceChildren()
- const success=()=>{panel.close();toast('报价单已复制，可直接粘贴到微信')}
+ const success=()=>{panel.close();toast(archive?'备份留档已复制':'供应商清单已复制')}
  try{await navigator.clipboard.writeText(value);success();return}catch{}
  const field=document.createElement('textarea')
  field.readOnly=true;field.value=value
  output.append(field);field.focus();field.select();field.setSelectionRange(0,value.length)
  try{if(document.execCommand('copy')){success();return}}catch{}
  output.prepend('自动复制受限，请长按下方文字复制')
-}
-$('saveImage').onclick=()=>{
- const {date,rows,count,total}=quote()
- output.replaceChildren('可长按图片保存，或点击下方下载按钮')
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
- const font='34px sans-serif'
- ctx.font=font
- const pages=[[]]
- let used=0
- for(const row of rows){
-  let line='',lines=[]
-  for(const ch of row){
-   if(ctx.measureText(line+ch).width>974){lines.push(line);line=''}
-   line+=ch
-  }
-  lines.push(line)
-  while(lines.length){
-   if(used && used+lines.length*52+38>5400){pages.push([]);used=0}
-   const chunk=lines.splice(0,102)
-   pages[pages.length-1].push(chunk);used+=chunk.length*52+38
-  }
- }
- pages.forEach((groups,k)=>{
-  const last=k===pages.length-1
-  canvas.width=1080;canvas.height=180+groups.reduce((s,a)=>s+52*a.length+38,0)+(last?140:34)
-  function box(y,h,color){ctx.fillStyle=color;ctx.fillRect(0,y,1080,h)}
-  function label(str,x,y,style,color){ctx.font=style;ctx.fillStyle=color;ctx.fillText(str,x,y,978)}
-  box(0,canvas.height,'white');box(0,180,'#12664c')
-  label('采购报价单',50,80,'bold 54px sans-serif','white')
-  label(date,50,139,font,'#d6f4e4')
-  if(pages.length>1)label((k+1)+' / '+pages.length,800,139,font,'white')
-  let y=180
-  for(const lines of groups){
-   y+=19
-   for(const line of lines){label(line,50,y+39,font,'#19392f');y+=52}
-   y+=19;box(y-2,2,'#e0ebe5')
-  }
-  if(last){
-   box(y,140,'#edf7ef')
-   label(count,50,y+84,font,'#456955')
-   ctx.textAlign='right';ctx.fillStyle='#12664c';ctx.font='bold 46px sans-serif';ctx.fillText(total,1030,y+85,680)
-  }
-  const img=new Image(),link=document.createElement('a')
-  img.alt='采购报价单第'+(k+1)+'页'
-  link.href=img.src=canvas.toDataURL('image/png')
-  link.download='采购报价单_'+date+(pages.length>1?'_'+(k+1):'')+'.png'
-  link.textContent=pages.length>1?'下载第 '+(k+1)+' 页':'下载图片'
-  link.className='primary'
-  output.append(img,link)
- })
 }
 function makeItems(data,col){
   return data.map(([id,name,unit,spec,category,...p],i)=>{
